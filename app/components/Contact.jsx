@@ -1,0 +1,145 @@
+
+'use client';
+
+import React, { useState } from 'react';
+import { assets } from '../assets/assets.js';
+import Image from 'next/image';
+
+const Contact = () => {
+    const [result, setResult] = useState('');
+    const [isSending, setIsSending] = useState(false);
+
+    const onSubmit = async (event) => {
+        event.preventDefault();
+        setIsSending(true);
+        setResult('Sending your message...');
+
+        const form = event.target;
+        const formData = new FormData(form);
+
+        formData.append(
+            'access_key',
+            'YOUR_WEB3FORMS_ACCESS_KEY'
+        );
+
+        try {
+            const response = await fetch(
+                'https://api.web3forms.com/submit',
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+                setResult('Message sent successfully!');
+                form.reset();
+            } else {
+                setResult(data.message || 'Something went wrong.');
+            }
+
+        } catch (error) {
+            console.error(error);
+            setResult('Unable to send message. Please try again.');
+        } finally {
+            setIsSending(false);
+        }
+    };
+
+    return (
+        <div
+            id="contact"
+            style={{
+                backgroundImage: "url('/footer-bg-color.png')"
+            }}
+            className="w-full px-[8%] sm:px-[12%] py-20 scroll-mt-20 bg-no-repeat bg-center bg-[length:90%_auto]"
+        >
+
+            {/* Heading */}
+            <div className="text-center">
+                <h4 className="mb-3 text-lg font-Ovo text-gray-600 dark:text-gray-300">
+                    Contact with me
+                </h4>
+
+                <h2 className="text-4xl sm:text-5xl font-Ovo text-gray-900 dark:text-white">
+                    Get in touch
+                </h2>
+
+                <p className="max-w-2xl mx-auto mt-6 mb-12 font-Ovo text-gray-600 dark:text-gray-300 leading-relaxed">
+                    I&apos;m always open to new opportunities, collaborations,
+                    and exciting projects. Feel free to reach out if you have
+                    any questions or would like to work together.
+                    Let&apos;s create something amazing!
+                </p>
+            </div>
+
+            {/* Contact Form */}
+            <form
+                onSubmit={onSubmit}
+                className="max-w-2xl mx-auto"
+            >
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                        required
+                        name="name"
+                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                    />
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        required
+                        name="email"
+                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                    />
+
+                </div>
+
+                <textarea
+                    rows="6"
+                    placeholder="Enter your message"
+                    required
+                    name="message"
+                    className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 resize-none"
+                />
+
+                {/* Submit Button */}
+                <button
+                    type="submit"
+                    disabled={isSending}
+                    className="flex items-center justify-center gap-3 mx-auto mt-10 px-9 py-4 rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 hover:bg-purple-700 hover:text-white dark:hover:bg-purple-600 dark:hover:text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg"
+                >
+                    {isSending ? 'Sending...' : 'Send Message'}
+
+                    {assets.right_arrow_white && (
+                        <Image
+                            src={assets.right_arrow_white}
+                            alt=""
+                            width={16}
+                            height={16}
+                            className="w-4"
+                        />
+                    )}
+                </button>
+
+                {/* Form Status */}
+                <p
+                    className="mt-5 text-center text-sm text-gray-700 dark:text-gray-300"
+                    role="status"
+                    aria-live="polite"
+                >
+                    {result}
+                </p>
+
+            </form>
+        </div>
+    );
+};
+
+export default Contact;
