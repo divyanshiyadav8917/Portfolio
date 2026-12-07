@@ -37,9 +37,17 @@ const Header = () => {
       </p>
 
       <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
+
+        {/* Contact Button */}
         <a
           href="#contact"
-          className="px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2 dark:bg-transparent"
+          className="px-10 py-3 border border-purple-500 rounded-full
+          bg-black text-white flex items-center gap-2
+          dark:bg-transparent
+          transition-all duration-300 ease-in-out
+          hover:bg-purple-600 hover:border-purple-600
+          hover:shadow-lg hover:shadow-purple-500/30
+          hover:-translate-y-1"
         >
           Contact me
           {assets.right_arrow_white && (
@@ -47,19 +55,28 @@ const Header = () => {
           )}
         </a>
 
+        {/* Resume Button */}
         <a
           href="/Divyanshi_Yadav_Resume (1).pdf"
           download
-          className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white dark:text-black"
+          className="px-10 py-3 border border-gray-500 rounded-full
+          flex items-center gap-2 bg-white text-black
+          transition-all duration-300 ease-in-out
+          hover:bg-purple-600 hover:text-white
+          hover:border-purple-600
+          hover:shadow-lg hover:shadow-purple-500/30
+          hover:-translate-y-1"
         >
           My resume
           {assets.download_icon && (
             <Image src={assets.download_icon} alt="" width={16} height={16} />
           )}
         </a>
+
       </div>
     </div>
   );
 };
 
 export default Header;
+

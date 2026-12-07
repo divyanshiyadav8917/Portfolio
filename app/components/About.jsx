@@ -107,7 +107,7 @@ const About = ({ isDarkMode }) => {
                 className="mt-16 flex flex-col items-center"
             >
                 <h3 className="text-2xl font-Ovo text-gray-800 dark:text-white mb-7">
-                    Tools I Use
+                    Tools I Used
                 </h3>
 
                 <ul className="flex items-center justify-center gap-5 sm:gap-8">

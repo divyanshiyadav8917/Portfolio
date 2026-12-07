@@ -4,7 +4,6 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { assets } from '../assets/assets.js'
 import Image from 'next/image'
-import {motion} from 'motion/react'
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
@@ -48,16 +47,37 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                 flex items-center justify-between z-50 transition-all duration-300
                 ${isScroll ? 'bg-white/50 backdrop-blur-lg shadow-sm dark:bg-darkTheme dark:shadow-white/20' : ''}`}>
 
-                {(isDarkMode ? assets.logo_dark : assets.logo) && (
-                    <div
-                        className="{isDarkMode ? assets.logo_dark : assets.logo}
-                        
-                        width={162}
-                        height={140}
-                        ">
-                            <b  className="text-2xl font-bold ml-2">Divyanshi Yadav</b>
-                    </div>
-                )}
+                
+<a
+    href="#top"
+    className="group flex items-center gap-1 ml-2"
+>
+    <span className="text-2xl md:text-3xl font-bold tracking-tight
+        text-gray-900 dark:text-white
+        transition-all duration-300
+        group-hover:text-purple-600
+        group-hover:scale-105">
+
+        Divyanshi
+
+    </span>
+
+    <span className="text-2xl md:text-3xl font-bold tracking-tight
+        text-purple-600
+        transition-all duration-300
+        group-hover:text-pink-500
+        group-hover:scale-105">
+
+        Yadav
+
+    </span>
+
+    <span className="w-2 h-2 rounded-full bg-purple-600
+        mb-5 transition-all duration-300
+        group-hover:scale-150 group-hover:bg-pink-500">
+    </span>
+</a>
+
 
                 <ul className={`hidden md:flex items-center gap-6 lg:gap-8
                     rounded-full px-12 py-3
@@ -67,7 +87,6 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     <li><a className="font-Ovo" href="#about">About me</a></li>
                     <li><a className="font-Ovo" href="#services">Services</a></li>
                     <li><a className="font-Ovo" href="#work">My Work</a></li>
-                    <li><a className="font-Ovo" href="#contact">Contact me</a></li>
                 </ul>
 
                 <div className="flex items-center gap-4">

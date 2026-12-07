@@ -76,32 +76,135 @@ export const assets = {
     right_arrow_bold_dark
 };
 
+
 export const workData = [
     {
         title: 'Zerodha Clone',
         description: 'MERN Stack Trading Platform',
         bgImage: '/zerodha.jpg',
+
+        features: [
+            'User Authentication',
+            'Stock Dashboard',
+            'Buy and Sell Stocks',
+            'Portfolio Management',
+            'Order Management',
+            'REST API Integration'
+        ],
+
+        technologies: [
+            'React.js',
+            'Node.js',
+            'Express.js',
+            'MongoDB',
+            'JavaScript',
+            'CSS'
+        ],
+
+        liveLink: 'https://your-zerodha-live-link.com'
     },
+
     {
         title: 'IntellionBot',
-        description: 'AI-Powered Chatbot',
+        description: 'AI-Powered MERN Chatbot',
+
         bgImage: '/chatbot.jpg',
+
+        features: [
+            'AI-Powered Conversations',
+            'Groq API Integration',
+            'Chat History Management',
+            'MongoDB Integration',
+            'Interactive Chat Interface',
+            'Real-Time User Interaction'
+        ],
+
+        technologies: [
+            'React.js',
+            'Node.js',
+            'Express.js',
+            'MongoDB',
+            'Groq API'
+        ],
+
+        liveLink: 'https://your-intellionbot-live-link.com'
     },
+
     {
         title: 'Wanderlust',
-        description: 'Travel & Listing Web App',
+        description: 'Travel and Listing Web Application',
+
         bgImage: '/wanderlust.jpg',
-    },   
+
+        features: [
+            'User Authentication',
+            'Create and Manage Listings',
+            'Image Upload with Multer',
+            'Cloudinary Integration',
+            'Mapbox Map Integration',
+            'MVC Architecture'
+        ],
+
+        technologies: [
+            'Node.js',
+            'Express.js',
+            'MongoDB',
+            'EJS',
+            'Passport.js',
+            'Cloudinary',
+            'Mapbox'
+        ],
+
+        liveLink: 'https://your-wanderlust-live-link.com'
+    },
+
     {
         title: 'WeatherApp',
-        description: 'Html, Css & JavaScript',
+        description: 'Weather Application',
+
         bgImage: '/weather.jpg',
+
+        features: [
+            'Search Weather by City',
+            'Weather API Integration',
+            'Display Weather Information',
+            'Dynamic Weather Updates',
+            'Responsive User Interface'
+        ],
+
+        technologies: [
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'Weather API'
+        ],
+
+        liveLink: 'https://weatherapp-49bffe.netlify.app/'
     },
+
     {
         title: 'Newsdesk',
-        description: 'Html, Css & JavaScript',
+        description: 'News Application',
+
         bgImage: '/news.jpg',
-    },
+
+        features: [
+            'Latest News Display',
+            'News API Integration',
+            'Dynamic News Content',
+            'Category-Based News',
+            'Responsive User Interface'
+        ],
+
+        technologies: [
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'News API'
+        ],
+
+        liveLink: 'https://newsdesk-9c572.netlify.app/'
+    }
 ]
 
 export const serviceData = [
