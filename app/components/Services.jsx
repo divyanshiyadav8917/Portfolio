@@ -81,7 +81,7 @@ const Services = () => {
     };
 
     return (
-        <div id="services" className="w-full px-[8%] lg:px-[12%] py-16 scroll-mt-20">
+        <div id="services" className="w-full px-[8%] lg:px-[12%] py-10 scroll-mt-20">
 
             {/* Section Heading */}
             <h4 className="text-center mb-2 text-lg font-Ovo">
@@ -131,31 +131,28 @@ const Services = () => {
                             {description}
                         </p>
 
+                        
                         {/* Read More Button */}
                         <button
                             type="button"
                             onClick={() => setSelectedService(title)}
-                            className="flex items-center gap-2 text-sm mt-5
+                            className="relative text-sm mt-5
                             text-gray-700 dark:text-white
-                            hover:text-purple-600 dark:hover:text-purple-400
-                            transition-colors duration-300"
+                            hover:text-blue-600 dark:hover:text-blue-400
+                            transition-colors duration-300
+                            after:content-['']
+                            after:absolute after:left-0 after:-bottom-0.5
+                            after:w-full after:h-[2px]
+                            after:bg-blue-500
+                            after:opacity-0
+                            hover:after:opacity-100
+                            hover:after:animate-pulse"
                         >
                             Read More
-
-                            <Image
-                                alt=""
-                                src={assets.right_arrow}
-                                width={16}
-                                height={16}
-                                className="w-4 dark:invert"
-                            />
                         </button>
-
                     </div>
                 ))}
-
             </div>
-
 
             {/* Service Details Modal */}
             {selectedService && (
@@ -166,7 +163,6 @@ const Services = () => {
                     p-4"
                     onClick={() => setSelectedService(null)}
                 >
-
                     <div
                         className="relative w-full max-w-xl
                         max-h-[85vh] overflow-y-auto
@@ -189,17 +185,14 @@ const Services = () => {
                             &times;
                         </button>
 
-
                         {/* Modal Heading */}
                         <p className="text-sm text-purple-600 dark:text-purple-400 mb-2">
                             What I can do
                         </p>
-
                         <h2 className="text-2xl sm:text-3xl font-semibold
                             text-gray-800 dark:text-white mb-5 pr-7">
                             {selectedService}
                         </h2>
-
 
                         {/* Description */}
                         <p className="text-sm text-gray-600 dark:text-gray-300 leading-6 mb-6">
@@ -207,7 +200,6 @@ const Services = () => {
                                 service => service.title === selectedService
                             )?.description}
                         </p>
-
 
                         {/* Technologies */}
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-3">
@@ -232,7 +224,6 @@ const Services = () => {
                             )}
 
                         </div>
-
 
                         {/* Work Details */}
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-3">

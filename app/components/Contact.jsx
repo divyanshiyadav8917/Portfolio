@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { assets } from '../assets/assets.js';
 import Image from 'next/image';
 
-const Contact = () => {
+const Contact = ({ isDarkMode }) => {
     const [result, setResult] = useState('');
     const [isSending, setIsSending] = useState(false);
 
@@ -52,13 +52,16 @@ const Contact = () => {
         <div
             id="contact"
             style={{
-                backgroundImage: "url('/footer-bg-color.png')"
+                backgroundImage: isDarkMode
+                    ? 'none'
+                    : "url('/footer-bg-color.png')"
             }}
-            className="w-full px-[8%] sm:px-[12%] py-20 scroll-mt-20 bg-no-repeat bg-center bg-[length:90%_auto]"
+            className="w-full px-[8%] sm:px-[12%] py-14 scroll-mt-20 bg-no-repeat bg-center bg-[length:90%_auto]"
         >
 
             {/* Heading */}
             <div className="text-center">
+
                 <h4 className="mb-3 text-lg font-Ovo text-gray-600 dark:text-gray-300">
                     Contact with me
                 </h4>
@@ -73,6 +76,7 @@ const Contact = () => {
                     any questions or would like to work together.
                     Let&apos;s create something amazing!
                 </p>
+
             </div>
 
             {/* Contact Form */}
@@ -88,7 +92,7 @@ const Contact = () => {
                         placeholder="Enter your name"
                         required
                         name="name"
-                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-white/20 bg-white/80 dark:bg-[#29223d] text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
                     />
 
                     <input
@@ -96,7 +100,7 @@ const Contact = () => {
                         placeholder="Enter your email"
                         required
                         name="email"
-                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
+                        className="w-full p-4 rounded-xl border border-gray-300 dark:border-white/20 bg-white/80 dark:bg-[#29223d] text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300"
                     />
 
                 </div>
@@ -106,14 +110,21 @@ const Contact = () => {
                     placeholder="Enter your message"
                     required
                     name="message"
-                    className="w-full p-4 rounded-xl border border-gray-300 dark:border-gray-600 bg-white/80 dark:bg-gray-900/80 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 resize-none"
+                    className="w-full p-4 rounded-xl border border-gray-300 dark:border-white/20 bg-white/80 dark:bg-[#29223d] text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 resize-none"
                 />
 
                 {/* Submit Button */}
                 <button
                     type="submit"
                     disabled={isSending}
-                    className="flex items-center justify-center gap-3 mx-auto mt-10 px-9 py-4 rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 hover:bg-purple-700 hover:text-white dark:hover:bg-purple-600 dark:hover:text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg"
+                    className="flex items-center justify-center gap-3 mx-auto mt-8 px-9 py-4 rounded-full
+                    bg-gray-900 text-white
+                    dark:bg-[#f9e7d8] dark:text-[#1e1930]
+                    hover:bg-purple-700 hover:text-white
+                    dark:hover:bg-purple-600 dark:hover:text-white
+                    transition-all duration-300
+                    disabled:opacity-60 disabled:cursor-not-allowed
+                    shadow-lg hover:shadow-xl hover:-translate-y-1"
                 >
                     {isSending ? 'Sending...' : 'Send Message'}
 
@@ -123,7 +134,7 @@ const Contact = () => {
                             alt=""
                             width={16}
                             height={16}
-                            className="w-4"
+                            className={`w-4 ${isDarkMode ? 'brightness-0' : ''}`}
                         />
                     )}
                 </button>

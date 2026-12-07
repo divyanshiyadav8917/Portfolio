@@ -101,7 +101,9 @@ export const workData = [
             'CSS'
         ],
 
-        liveLink: 'https://your-zerodha-live-link.com'
+        liveLink: 'https://your-zerodha-live-link.com',
+        githubLink: "YOUR_ZERODHA_GITHUB_REPOSITORY_URL"
+
     },
 
     {
@@ -127,7 +129,9 @@ export const workData = [
             'Groq API'
         ],
 
-        liveLink: 'https://your-intellionbot-live-link.com'
+        liveLink: 'https://your-intellionbot-live-link.com',
+        githubLink: "YOUR_ZERODHA_GITHUB_REPOSITORY_URL"
+
     },
 
     {
@@ -155,7 +159,9 @@ export const workData = [
             'Mapbox'
         ],
 
-        liveLink: 'https://your-wanderlust-live-link.com'
+        liveLink: 'https://your-wanderlust-live-link.com',
+        githubLink: "YOUR_ZERODHA_GITHUB_REPOSITORY_URL"
+
     },
 
     {
@@ -179,7 +185,9 @@ export const workData = [
             'Weather API'
         ],
 
-        liveLink: 'https://weatherapp-49bffe.netlify.app/'
+        liveLink: 'https://weatherapp-49bffe.netlify.app/',
+        githubLink: "https://github.com/divyanshiyadav8917/WeatherApp"
+
     },
 
     {
@@ -203,7 +211,9 @@ export const workData = [
             'News API'
         ],
 
-        liveLink: 'https://newsdesk-9c572.netlify.app/'
+        liveLink: 'https://newsdesk-9c572.netlify.app/',
+        githubLink: "https://github.com/divyanshiyadav8917/Newdesk"
+
     }
 ]
 
@@ -217,19 +227,19 @@ export const serviceData = [
     {
         icon: assets.ui_icon,
         title: 'Backend Development',
-        description: 'Developing server-side applications and REST APIs using Node.js and Express.js.',
+        description: 'Developing server-side applications and REST APIs using Node.js and Express.js, ensuring efficient backend functionality.',
         link: '#work'
     },
     {
         icon: assets.graphics_icon,
         title: 'Database Management',
-        description: 'Working with MongoDB and SQL to manage, store and retrive application data.',
+        description: 'Working with MongoDB and SQL to manage, store, and retrieve application data securely and efficiently.',
         link: '#work'
     },
     {
         icon: assets.web_icon,
         title: 'Full Stack Development',
-        description: 'Creating end-to-end web applications by integrating frontend, backend and databases.',
+        description: 'Creating end-to-end web applications by integrating frontend, backend, and databases to deliver complete solutions.',
         link: '#work'
     }
 ];

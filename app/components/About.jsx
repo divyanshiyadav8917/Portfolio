@@ -12,7 +12,7 @@ const About = ({ isDarkMode }) => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full px-[8%] sm:px-[12%] py-20 scroll-mt-20"
+            className="w-full px-[8%] sm:px-[12%] py-6 scroll-mt-20"
         >
 
             {/* Heading */}
@@ -25,7 +25,7 @@ const About = ({ isDarkMode }) => {
             </h2>
 
             {/* Image left + Description right */}
-            <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 my-16">
+            <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 my-10">
 
                 {/* Image */}
                 <motion.div
@@ -104,9 +104,9 @@ const About = ({ isDarkMode }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7 }}
-                className="mt-16 flex flex-col items-center"
+                className="mt-10 flex flex-col items-center"
             >
-                <h3 className="text-2xl font-Ovo text-gray-800 dark:text-white mb-7">
+                <h3 className="text-2xl font-Ovo text-gray-800 dark:text-white mb-5">
                     Tools I Used
                 </h3>
 
