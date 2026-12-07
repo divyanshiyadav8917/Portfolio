@@ -236,11 +236,8 @@ export const serviceData = [
 
 export const infoList = [
     { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'B.Tech in Computer Science' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'CGPA', description: '8.43 Academic Performance' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'College', description: 'Goel Institute of Technology & Management Lucknow, Uttar Pradesh' },
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'HTML, CSS, JavaScript, Java, Sql' },
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Technologies', description: 'React.js, Next.js, Node.js, Express.js & MongoDB' },
-    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Language Spoken', description: 'Hindi, English' }
+    { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Languages', description: 'HTML, CSS, JavaScript, Java, Sql' },
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Technologies', description: 'React.js, Next.js, Node.js, Express.js & MongoDB' }
 ];
 
 export const toolsData = [
