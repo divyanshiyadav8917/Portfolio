@@ -15,12 +15,16 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
     // Open Mobile Menu
     const openMenu = () => {
-        sideMenuRef.current.style.transform = 'translateX(-16rem)';
+        if (sideMenuRef.current) {
+            sideMenuRef.current.style.transform = 'translateX(-16rem)';
+        }
     };
 
     // Close Mobile Menu
     const closeMenu = () => {
-        sideMenuRef.current.style.transform = 'translateX(16rem)';
+        if (sideMenuRef.current) {
+            sideMenuRef.current.style.transform = 'translateX(16rem)';
+        }
     };
 
     // Hide Navbar on Scroll Down, Show on Scroll Up
@@ -35,11 +39,9 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                 setIsVisible(true);
             }
             else if (currentScrollY < lastScrollY.current) {
-                // Scrolling Up
                 setIsVisible(true);
             }
             else if (currentScrollY > lastScrollY.current) {
-                // Scrolling Down
                 setIsVisible(false);
             }
 
@@ -54,6 +56,14 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
     }, []);
 
+    // Navigation Links
+    const navLinks = [
+        { title: 'Home', link: '#top' },
+        { title: 'About me', link: '#about' },
+        { title: 'Services', link: '#services' },
+        { title: 'My Work', link: '#work' }
+    ];
+
     return (
         <>
             {/* Header Background */}
@@ -62,7 +72,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     <Image
                         src={assets.header_bg_color}
                         alt=""
-                        className="w-full"
+                        className="w-full h-auto"
                         loading="eager"
                     />
                 </div>
@@ -122,21 +132,19 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     }`}
                 >
 
-                    <li>
-                        <a className="font-Ovo" href="#top">Home</a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" href="#about">About me</a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" href="#services">Services</a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" href="#work">My Work</a>
-                    </li>
+                    {navLinks.map(({ title, link }) => (
+                        <li key={title}>
+                            <a
+                                href={link}
+                                className="font-Ovo
+                                text-gray-800 dark:text-white
+                                transition-colors duration-300
+                                hover:text-purple-600 dark:hover:text-purple-400"
+                            >
+                                {title}
+                            </a>
+                        </li>
+                    ))}
 
                 </ul>
 
@@ -147,6 +155,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     <button
                         onClick={() => setIsDarkMode(prev => !prev)}
                         aria-label="Toggle dark mode"
+                        className="cursor-pointer transition-transform duration-300 hover:scale-110"
                     >
                         {(isDarkMode ? assets.sun_icon : assets.moon_icon) && (
                             <Image
@@ -154,7 +163,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                                 alt=""
                                 width={24}
                                 height={24}
-                                className="w-6"
+                                className="w-6 h-auto"
                             />
                         )}
                     </button>
@@ -163,26 +172,35 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     <a
                         href="#contact"
                         className="hidden lg:flex items-center gap-3 px-10 py-2.5
-                        border border-gray-500 rounded-full ml-4 font-Ovo"
+                        border border-gray-500 rounded-full ml-4 font-Ovo
+                        transition-all duration-300 cursor-pointer
+                        hover:bg-purple-600 hover:text-white hover:border-purple-600
+                        dark:hover:bg-purple-500 dark:hover:border-purple-500
+                        hover:shadow-md"
                     >
                         Contact
+
                         <Image
                             src={assets.arrow_icon}
                             alt=""
-                            className="w-3"
+                            width={12}
+                            height={12}
+                            className="w-3 h-auto transition-transform duration-300"
                         />
                     </a>
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="block md:hidden ml-3"
+                        className="block md:hidden ml-3 cursor-pointer transition-transform duration-300 hover:scale-110"
                         onClick={openMenu}
                         aria-label="Open menu"
                     >
                         <Image
                             src={isDarkMode ? assets.menu_white : assets.menu_black}
                             alt=""
-                            className="w-6"
+                            width={24}
+                            height={24}
+                            className="w-6 h-auto"
                         />
                     </button>
 
@@ -199,45 +217,45 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
                     {/* Close Button */}
                     <div
-                        className="absolute right-6 top-6 cursor-pointer"
+                        className="absolute right-6 top-6 cursor-pointer transition-transform duration-300 hover:rotate-90"
                         onClick={closeMenu}
                     >
                         <Image
                             src={isDarkMode ? assets.close_white : assets.close_black}
                             alt="Close menu"
-                            className="w-5"
+                            width={20}
+                            height={20}
+                            className="w-5 h-auto"
                         />
                     </div>
 
-                    <li>
-                        <a className="font-Ovo" onClick={closeMenu} href="#top">
-                            Home
-                        </a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" onClick={closeMenu} href="#about">
-                            About me
-                        </a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" onClick={closeMenu} href="#services">
-                            Services
-                        </a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" onClick={closeMenu} href="#work">
-                            My Work
-                        </a>
-                    </li>
-
-                    <li>
-                        <a className="font-Ovo" onClick={closeMenu} href="#contact">
-                            Contact me
-                        </a>
-                    </li>
+                    {/* Mobile Navigation Links */}
+                    {[
+                        { title: 'Home', link: '#top' },
+                        { title: 'About me', link: '#about' },
+                        { title: 'Services', link: '#services' },
+                        { title: 'My Work', link: '#work' },
+                        { title: 'Contact me', link: '#contact' }
+                    ].map(({ title, link }) => (
+                        <li key={title}>
+                            <a
+                                href={link}
+                                onClick={closeMenu}
+                                className="relative inline-block font-Ovo
+                                transition-all duration-300
+                                hover:text-purple-600 dark:hover:text-purple-400
+                                hover:translate-x-1
+                                after:content-['']
+                                after:absolute after:left-0 after:-bottom-1
+                                after:w-0 after:h-[2px]
+                                after:bg-purple-600 dark:after:bg-purple-400
+                                after:transition-all after:duration-300
+                                hover:after:w-full"
+                            >
+                                {title}
+                            </a>
+                        </li>
+                    ))}
 
                 </ul>
 
@@ -246,4 +264,4 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
     )
 }
 
-export default Navbar
+export default Navbar;

@@ -81,7 +81,7 @@ const Services = () => {
     };
 
     return (
-        <div id="services" className="w-full px-[8%] lg:px-[12%] py-10 scroll-mt-20">
+        <div id="services" className="w-full px-[8%] lg:px-[12%] py-8 scroll-mt-20">
 
             {/* Section Heading */}
             <h4 className="text-center mb-2 text-lg font-Ovo">
@@ -136,7 +136,7 @@ const Services = () => {
                         <button
                             type="button"
                             onClick={() => setSelectedService(title)}
-                            className="relative text-sm mt-5
+                            className="relative text-sm mt-5 cursor-pointer
                             text-gray-700 dark:text-white
                             hover:text-blue-600 dark:hover:text-blue-400
                             transition-colors duration-300
