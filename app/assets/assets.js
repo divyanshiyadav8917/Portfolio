@@ -129,8 +129,8 @@ export const workData = [
             'Groq API'
         ],
 
-        liveLink: 'https://your-intellionbot-live-link.com',
-        githubLink: "YOUR_ZERODHA_GITHUB_REPOSITORY_URL"
+        liveLink: 'https://intellion-bot.vercel.app',
+        githubLink: "https://github.com/divyanshiyadav8917/IntellionBot"
 
     },
 
